@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from 'vue'
-import LoadingScreen from './components/LoadingScreen'
-import ChristmasScene from './components/ChristmasScene'
+
+import LoadingScreen from './components/LoadingScreen.vue'
+import ChristmasScene from './components/ChristmasScene.vue'
 
 const isLoading = ref(true)
 
@@ -21,13 +22,32 @@ onUnmounted(() => {
 <template>
   <main class="app-container">
     <Transition name="fade" mode="out-in">
-      <LoadingScreen v-if="isLoading" key="loading" />
-      <ChristmasScene v-else key="christmas" />
+      <LoadingScreen 
+        v-if="isLoading" 
+        key="loading" 
+      />
+
+      <ChristmasScene 
+        v-else 
+        key="christmas" 
+      />
     </Transition>
   </main>
 </template>
 
 <style>
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100%;
+}
+
 .app-container {
   min-height: 100vh;
   overflow: hidden;
