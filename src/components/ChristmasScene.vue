@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
+import Envelope from './Envelope.vue'
 
 const isLetterOpen = ref(false)
 
