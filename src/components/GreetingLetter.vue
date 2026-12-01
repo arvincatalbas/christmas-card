@@ -30,14 +30,13 @@ const emit = defineEmits<{
                 bring you countless reasons to smile.
             </p>
 
-            <h3>Merry Christmas!</h3>
+            <h3>Merry Christmas and Happy New Year!</h3>
 
             <div class="card-illustration">
                 🎅🏻 ❤️ 🎄
             </div>
 
             <p class="signature">
-                With Love,<br />
                 <strong>Arvin Catalbas</strong>
             </p>
 
