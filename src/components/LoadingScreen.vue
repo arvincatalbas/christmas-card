@@ -1,20 +1,7 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from 'vue'
-
-const progress = ref(0)
-let timer: ReturnType<typeof setInterval>
-
-onMounted(() => {
-    timer = setInterval(() => {
-        progress.value = Math.min(progress.values + 2, 100)
-
-        if (progress.value >= 100) {
-            clearInterval(timer)
-        }
-    }, 55)
-})
-
-onUnmounted(() => clearInterval(timer))
+defineProps<{
+    progress: number
+}>()
 </script>
 
 <template>

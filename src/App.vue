@@ -1,34 +1,45 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from 'vue'
+import { onMounted } from 'vue'
 
 import LoadingScreen from './components/LoadingScreen.vue'
 import ChristmasScene from './components/ChristmasScene.vue'
 
-const isLoading = ref(true)
+import { useChristmas } from './compasables/useChristmas.ts'
 
-let LoadingTimer: ReturnType<typeof setTimeout>
+const {
+  stage,
+  progress,
+  startLoading,
+  isLetterOpen,
+  snowflakes,
+  greeting,
+  openLetter,
+  closeLetter
+} = useChristmas()
 
 onMounted(() => {
-  loadingTimer = setTimeout(() => {
-    isLoading.value = false
-  }, 3000)
-})
-
-onUnmounted(() => {
-  clearTimeout(loadingTimer)
+  startLoading()
 })
 </script>
 
 <template>
   <main class="app-container">
+
     <Transition name="fade" mode="out-in">
+
       <LoadingScreen 
-        v-if="isLoading" 
+        v-if="stage === 'loading'"
+        :progress="progress"
         key="loading" 
       />
 
       <ChristmasScene 
-        v-else 
+        v-else
+        :is-letter-open="isLetterOpen"
+        :snowflakes="snowflakes"
+        :greeting="greeting"
+        @open="openLetter"
+        @close="closeLetter"
         key="christmas" 
       />
     </Transition>

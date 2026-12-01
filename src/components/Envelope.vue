@@ -12,7 +12,7 @@ const emit = defineEmits<{
     <button
         class="envelope" 
         :class="{ opened: isOpen }" 
-        :disable="isOpen" 
+        :disabled="isOpen"
         @click="emit('open')"
         aria-label="Open your christmas greeting"
     >

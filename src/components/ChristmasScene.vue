@@ -1,16 +1,18 @@
 <script setup lang="ts">
-import { ref } from 'vue'
 import Envelope from './Envelope.vue'
+import GreetingLetter from './GreetingLetter.vue'
+import type { ChristmasGreeting, Snowflake } from '../types/christmas'
 
-const isLetterOpen = ref(false)
+defineProps<{
+    isLetterOpen: boolean
+    snowflakes: Snowflake[]
+    greeting: ChristmasGreeting
+}>()
 
-const snowflakes = Array.from({ length: 55 }, (_, i) => ({
-    id: i,
-    left: `${(i * 37) % 100}%`,
-    delay: `${(i * 0.37) % 8}s`,
-    duration: `${5 + (i % 7)}s`,
-    size: `${4 + (i % 6)}px`
-}))
+const emit = defineEmits<{
+    open: []
+    close: []
+}>()
 </script>
 
 <template>
@@ -78,21 +80,18 @@ const snowflakes = Array.from({ length: 55 }, (_, i) => ({
 
             <Envelope
                 :is-open="isLetterOpen"
-                @open="isLetterOpen = true"
+                @open="emit('open')"
             />
         </div>
 
         <!-- Greeting -->
         <Transition name="letter">
-            <Greeting 
-                v-if="isLetterOpn"
-                @close="isLetterOpen = false"
+            <GreetingLetter
+                v-if="isLetterOpen"
+                :greeting="greeting"
+                @close="emit('close')"
             />
         </Transition>
-
-        <footer class="scene-footer">
-            Made with <span></span> for someone special
-        </footer>
 
     </section>
 </template>
