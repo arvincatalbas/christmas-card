@@ -37,12 +37,20 @@ const emit = defineEmits<{
             </div>
 
             <p class="signature">
-                <strong>Arvin Catalbas</strong>
+                <strong>404Orangemask</strong>
             </p>
 
-            <button class="close-button" @click="emit('close')">
-                Close Letter ✕
-            </button>
+            <div class="card-actions">
+
+                <button class="link">
+                    Click the Link Below
+                </button>
+
+                <button class="close-button" @click="emit('close')">
+                    Close Letter ✕
+                </button>
+
+            </div>
 
         </article>
     </div>
@@ -116,20 +124,71 @@ const emit = defineEmits<{
     font-family: cursive;
 }
 
-.close-button {
-    border: none;
-    padding: 13px 28px;
+/* Button container */
+.card-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    text-decoration: none;
+    border: 2px solid #1fd28c;
+    padding: 13px 24px;
     border-radius: 30px;
+
     background: #982936;
     color: white;
+
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+.link:hover {
+    background: #641722;
+    transform: translateY(-4px);
+    box-shadow: 0 8px 18px #98293640;
+}
+
+.link .arrow {
+    font-size: 17px;
+    transition: transform 0.3s ease;
+}
+
+.link:hover .arrow {
+    transform: translate(3px, -3px);
+}
+
+.close-button {
+    border: 2px solid #f1d28c;
+    padding: 13px 24px;
+    border-radius: 30px;
+
+    background: #982936;
+    color: white;
+
+    font-size: 13px;
     font-weight: 600;
     cursor: pointer;
+
     transition: 0.3s ease;
 }
 
 .close-button:hover {
     background: #641722;
-    transform: translateY(-3px);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 18px #98293640;
 }
 
 @keyframes paperAppear {
@@ -140,6 +199,19 @@ const emit = defineEmits<{
     to {
         opacity: 1;
         transform: translateY(0) scale(1);
+    }
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 480px) {
+    .card-actions {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .link,
+    .close-button {
+        width: 100%;
     }
 }
 

@@ -31,7 +31,7 @@ export const defaultGreeting: ChristmasGreeting = {
     'May every little wish in your heart come true and may the coming year bring you countless reasons to smile.'
   ],
   closing: 'With love,',
-  signature: 'Arvin Catalbas'
+  signature: '404Orangemask'
 }
 
 // Christmas website settings
