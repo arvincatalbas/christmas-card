@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import Envelope from './Envelope.vue'
 import GreetingLetter from './GreetingLetter.vue'
+import MusicToggle from './MusicToggle.vue'
 import type { ChristmasGreeting, Snowflake } from '../types/christmas'
 
 defineProps<{
@@ -71,6 +72,9 @@ const emit = defineEmits<{
 
             <div class="snow-ground"></div>
         </div>
+
+        <!-- Background Music -->
+        <MusicToggle />
 
         <!-- Envelope -->
         <div class="envelope container">

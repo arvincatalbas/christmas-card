@@ -42,7 +42,9 @@ onMounted(() => {
         @close="closeLetter"
         key="christmas" 
       />
+
     </Transition>
+    
   </main>
 </template>
 
