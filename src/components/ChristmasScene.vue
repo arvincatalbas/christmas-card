@@ -2,6 +2,7 @@
 import Envelope from './Envelope.vue'
 import GreetingLetter from './GreetingLetter.vue'
 import MusicToggle from './MusicToggle.vue'
+import ChristmasTree from './ChristmasTree.vue'
 import type { ChristmasGreeting, Snowflake } from '../types/christmas'
 
 defineProps<{
@@ -51,9 +52,7 @@ const emit = defineEmits<{
 
         <!-- Christmas tree -->
         <div class="scene-tree">
-            <div class="tree-star">★</div>
-            <div class="tree-top">🎄</div>
-            <div class="tree-lights">✨</div>
+            <ChristmasTree />
         </div>
 
         <!-- Snowy village -->
@@ -224,28 +223,11 @@ const emit = defineEmits<{
 
 .scene-tree {
     position: absolute;
-    top: 36%;
+    bottom: 3%;
     left: 50%;
-    transform: translateX(-50px);
-    text-align: center;
-    z-index: 1;
-}
-
-.tree-star {
-    color: #ffdb73;
-    font-size: 22px;
-    animation: twinkle 1.5s infinite alternate;
-}
-
-.tree-top {
-    font-size: 65px;
-}
-
-.tree-lights {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
+    transform: translateX(-50%);
+    width: clamp(130px, 17vw, 210px);
+    z-index: 2;
     pointer-events: none;
 }
 
@@ -404,7 +386,8 @@ const emit = defineEmits<{
     }
 
     .scene-tree {
-        top: 35%;
+        width: 125px;
+        bottom: 4%;
     }
 
     .house {
