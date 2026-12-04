@@ -3,7 +3,8 @@ import Envelope from './Envelope.vue'
 import GreetingLetter from './GreetingLetter.vue'
 import MusicToggle from './MusicToggle.vue'
 import ChristmasTree from './ChristmasTree.vue'
-import type { ChristmasGreeting, Snowflake } from '../types/christmas'
+import ChristmasHouse from './ChristmasHouse.vue'
+import type { ChristmasGreeting, Snowflake } from '../types/christmas.ts'
 
 defineProps<{
     isLetterOpen: boolean
@@ -57,16 +58,13 @@ const emit = defineEmits<{
 
         <!-- Snowy village -->
         <div class="village">
-            <div class="house house-left">
-                <div class="roof"></div>
-                <div class="window"></div>
-                <div class="door"></div>
+
+            <div class="village-house village-house-left">
+                <ChristmasHouse side="left" />
             </div>
 
-            <div class="house house-right">
-                <div class="roof"></div>
-                <div class="window"></div>
-                <div class="door"></div>
+            <div class="village-house village-house-right">
+                <ChristmasHouse side="right" />
             </div>
 
             <div class="snow-ground"></div>
@@ -234,67 +232,47 @@ const emit = defineEmits<{
 .village {
     position: absolute;
     bottom: 0;
+    left: 0;
+
     width: 100%;
-    height: 30%;
-    background: linear-gradient(#243e53, #132638);
+    height: 35%;
+
+    background: linear-gradient(180deg, #243e53, #132638);
+    z-index: 1;
 }
 
+/* house positioning */
+.village-house {
+    position: absolute;
+
+    bottom: 18px;
+
+    z-index: 4;
+}
+
+.village-house-left {
+    left: 5%;
+}
+
+.village-house-right {
+    right: 5%;
+}
+
+/* Snow Ground */
 .snow-ground {
     position: absolute;
+
     bottom: 0;
+    left: 0;
+
     width: 100%;
     height: 30px;
+
     background: #edf5f7;
+
     border-radius: 50% 50% 0 0;
-}
 
-.house {
-    position: absolute;
-    bottom: 15px;
-    width: 110px;
-    height: 100px;
-    background: #405a6d;
-    border: 2px solid #7892a3;
-}
-
-.house-left {
-    left: 8%;
-}
-
-.house-right {
-    right: 8%;
-    transform: scale(1.25);
-}
-
-.roof {
-    position: absolute;
-    width: 85px;
-    height: 85px;
-    top: -43px;
-    left: 10px;
-    background: #263849;
-    transform: rotate(45deg);
-    border-top: 5px solid #e8f0f3;
-}
-
-.window {
-    position: absolute;
-    top: 25px;
-    left: 35px;
-    width: 35px;
-    height: 35px;
-    background: #ffd98a;
-    box-shadow: 0 0 18px #ffd98a;
-    border: 4px solid #5c7281;
-}
-
-.door {
-    position: absolute;
-    bottom: 0;
-    right: 8px;
-    width: 25px;
-    height: 45px;
-    background: #172c3b;
+    z-index: 3;
 }
 
 .envelope-container {
@@ -321,10 +299,6 @@ const emit = defineEmits<{
     z-index: 3;
     font-size: 12px;
     color: #d2e0e8;
-}
-
-.scene-footer span {
-    color: #f16c78;
 }
 
 .snow-layer {
@@ -390,14 +364,16 @@ const emit = defineEmits<{
         bottom: 4%;
     }
 
-    .house {
-        transform: scale(0.8);
-        transform-origin: bottom left;
+    .village {
+        height: 30%;
     }
 
-    .house-right {
-        transform: scale(0.95);
-        transform-origin: bottom right;
+    .village-house-left {
+        left: -20px;
+    }
+
+    .village-house-right {
+        right: -20px;
     }
 }
 </style>
