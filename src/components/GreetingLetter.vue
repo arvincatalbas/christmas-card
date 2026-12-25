@@ -40,11 +40,28 @@ const emit = defineEmits<{
                 <strong>404Orangemask</strong>
             </p>
 
-            <div class="card-actions">
+            <!-- INSTAPAY QR CODE-->
+            <div class="qr-section">
 
-                <button class="link">
-                    Click the Link Below
-                </button>
+                <p class="qr-title">
+                    Scan to Send
+                </p>
+
+                <div class="qr-container">
+                    <img 
+                        src="../../public/images/QR.jpg" 
+                        alt="404Orangemask InstaPay QR Code"
+                        class="qr-image" 
+                    />
+                </div>
+
+                <p class="qr-caption">
+                    <span>♡</span>
+                    Scan using your banking or e-wallet app
+                </p>
+            </div>
+
+            <div class="card-actions">
 
                 <button class="close-button" @click="emit('close')">
                     Close Letter ✕
@@ -170,6 +187,84 @@ const emit = defineEmits<{
     transform: translate(3px, -3px);
 }
 
+/* INSTAPAY QR SECTION */
+.qr-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    margin: 20px 0 15px;
+    gap: 10px;
+}
+
+.qr-title {
+    margin: 0;
+
+    color: #982936;
+
+    font-family: Georgia, serif;
+    font-size: 15px;
+    font-weight: 700;
+
+    letter-spacing: 0.5px;
+}
+
+.qr-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 165px;
+    height: 165px;
+
+    padding: 8px;
+
+    background: #ffffff;
+
+    border: 2px solid #e5d5b5;
+    border-radius: 12px;
+
+    box-shadow: 0 5px 15px #00000012;
+
+    transition: all 0.3s ease;
+}
+
+.qr-container:hover {
+    transform: translateY(-4px);
+
+    border-color: #c99b50;
+
+    box-shadow: 0 8px 20px #98293620;
+}
+
+.qr-image {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+}
+
+.qr-caption {
+    margin: 0;
+
+    color: #647568;
+
+    font-family: Georgia, serif;
+    font-size: 11px;
+    font-style: italic;
+
+    text-align: center;
+    line-height: 1.6;
+}
+
+.qr-caption span {
+    color: #982936;
+    font-size: 15px;
+    font-weight: bold;
+}
+
 .close-button {
     border: 2px solid #f1d28c;
     padding: 13px 24px;
@@ -230,6 +325,21 @@ const emit = defineEmits<{
 
     .greeting-card h3 {
         font-size: 28px;
+    }
+}
+
+@media (max-width: 480px) {
+    .qr-container {
+        width: 145px;
+        height: 145px;
+    }
+
+    .qr-title {
+        font-size: 14px;
+    }
+
+    .qr-caption {
+        font-size: 10px;
     }
 }
 </style>

@@ -23,7 +23,7 @@ async function toggleMusic() {
         isPlaying.value = true
         hasError.value = false
     } catch (error) {
-        console.error('Unable to play Chritmas music:', error)
+        console.error('Unable to play Christmas music:', error)
         hasError.value = true
         isPlaying.value = false
     }
